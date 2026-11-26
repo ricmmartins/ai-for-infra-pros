@@ -10,7 +10,7 @@ hide:
 
 <p class="subtitle">The Practical Handbook for Infrastructure Engineers Entering the AI Era</p>
 
-> *"You don't need to be a data scientist to work with AI — but you do need to understand how it runs, scales, breaks, and costs money."*
+> You don't need to be a data scientist to work with AI. You need to understand how it runs, scales, breaks, and costs money.
 
 ![AI for Infra Pros](images/ai4infrapros.png){ loading=lazy }
 
@@ -56,26 +56,28 @@ hide:
 
 ## About This Book
 
-Every AI model that reaches production sits on top of infrastructure someone had to build, scale, secure, and keep running. **That someone is you.**
+Every AI model that reaches production sits on top of infrastructure someone had to build, scale, secure, and keep running. That someone is you.
 
-This handbook was born from years of bridging the gap between systems engineering and machine learning. It translates AI concepts into the language infrastructure, cloud, and DevOps engineers already speak — and gives you the practical depth to architect, deploy, monitor, and operate AI workloads at production scale.
+This handbook translates AI concepts into the language infrastructure, cloud, and DevOps engineers already speak. It gives you the practical depth to architect, deploy, monitor, and operate AI workloads at production scale.
 
-**This is not an AI/ML textbook.** It's a practitioner's handbook. Every chapter includes production-grade examples, decision matrices, hands-on labs, and the kind of hard-won lessons that only come from running AI infrastructure in the real world.
+This is not an AI/ML textbook. It is a practitioner's handbook. Every chapter includes production-grade examples, decision matrices, hands-on labs, and lessons from running AI infrastructure.
+
+Sibling handbook for architects: [AI for Architects](https://github.com/ricmmartins/ai-infrastructure-for-architects) (system design decisions, trade-offs of training vs inference vs agents, hybrid patterns).
 
 ---
 
 ## What You'll Learn
 
-- **GPU architecture and compute** — VM families, CUDA cores vs Tensor Cores, nvidia-smi interpretation, and the memory math behind OOM errors
-- **Data pipelines for AI** — storage architecture, BlobFuse2, NVMe staging, and why I/O is the hidden bottleneck
-- **Infrastructure as Code** — production-ready Terraform and Bicep for GPU clusters, AKS node pools, and CI/CD with OIDC
-- **MLOps from an infra lens** — model registries, CI/CD for models, A/B testing infrastructure, and supply chain security
-- **Monitoring and observability** — DCGM, Managed Prometheus, KQL queries, and the six dimensions of AI observability
-- **AI security** — prompt injection defense, private endpoints, managed identities, and content safety guardrails
-- **Cost engineering** — GPU cost modeling, spot VMs for training, PTU economics, and FinOps practices
-- **Platform operations at scale** — multi-tenancy, GPU scheduling (Kueue, Volcano), SLA design, and fleet management
-- **Production troubleshooting** — 10 real-world failure scenarios with step-by-step diagnosis and resolution
-- **Career paths** — AI Infra Engineer, MLOps Engineer, AI Platform Engineer, and more
+- GPU architecture and compute: VM families, CUDA cores vs Tensor Cores, nvidia-smi, and the memory math behind OOM errors
+- Data pipelines for AI: storage architecture, BlobFuse2, NVMe staging, and why I/O is the hidden bottleneck
+- Infrastructure as Code: production-ready Terraform and Bicep for GPU clusters, AKS node pools, and CI/CD with OIDC
+- MLOps from an infra lens: model registries, CI/CD for models, A/B testing infrastructure, and supply chain security
+- Monitoring and observability: DCGM, Managed Prometheus, KQL queries, and the six dimensions of AI observability
+- AI security: prompt injection defense, private endpoints, managed identities, and content safety guardrails
+- Cost engineering: GPU cost modeling, spot VMs for training, PTU economics, and FinOps practices
+- Platform operations at scale: multi-tenancy, GPU scheduling (Kueue, Volcano), SLA design, and fleet management
+- Production troubleshooting: 10 real-world failure scenarios with step-by-step diagnosis and resolution
+- Career paths: AI Infra Engineer, MLOps Engineer, AI Platform Engineer
 
 ---
 
@@ -131,14 +133,14 @@ Each chapter is self-contained. Pick your starting point based on what you need:
 
 ## Who This Book Is For
 
-This handbook is written for professionals with **5+ years of infrastructure experience** who are new to AI but technically sharp:
+This handbook is written for professionals with 5+ years of infrastructure experience who are new to AI but technically sharp:
 
-- **Infrastructure and Cloud Engineers** (Azure, AWS, GCP)
-- **DevOps and Site Reliability Engineers**
-- **Solutions and Cloud Architects**
-- **Platform Engineers**
-- **Security and Governance Professionals**
-- **Data Engineers** who want to understand the infrastructure side of AI
+- Infrastructure and Cloud Engineers (Azure, AWS, GCP)
+- DevOps and Site Reliability Engineers
+- Solutions and Cloud Architects
+- Platform Engineers
+- Security and Governance Professionals
+- Data Engineers who want to understand the infrastructure side of AI
 
 No prior AI/ML knowledge is required. Every concept is explained through infrastructure analogies you already know.
 
@@ -166,6 +168,10 @@ This book is part of a complete learning ecosystem for infrastructure profession
 
     AI/ML for infrastructure engineers. From GPUs to MLOps.
 
+- :material-account-hard-hat: **[AI for Architects](https://github.com/ricmmartins/ai-infrastructure-for-architects)**
+
+    System design decisions for architects. Trade-offs of training, inference, agents, and hybrid patterns.
+
 - :material-cloud: **[AKS Learning](https://aks-learning.github.io/)**
 
     Using Azure? From zero to production on Azure Kubernetes Service.
@@ -188,10 +194,10 @@ Created by **Ricardo Martins**
 
 <div class="disclaimer" markdown>
 
-**Disclaimer:** This is an independent, personal project — not an official Microsoft publication. The views and content are solely the author's own. While many examples use Azure, the concepts, architectures, and operational practices in this book apply to any cloud platform — AWS, GCP, or on-premises. If you manage infrastructure, this book was written for you, regardless of your cloud provider.
+**Disclaimer:** This is an independent, personal project, not an official Microsoft publication. The views and content are solely the author's own. While many examples use Azure, the concepts, architectures, and operational practices in this book apply to any cloud platform. If you manage infrastructure, this book was written for you, regardless of your cloud provider.
 
 </div>
 
 ---
 
-> *"AI needs infrastructure. And infrastructure needs engineers who understand AI. This book is the bridge."*
+AI needs infrastructure. And infrastructure needs engineers who understand AI. This book is the bridge.
