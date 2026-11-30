@@ -29,8 +29,8 @@ Escolher a família é a decisão de maior impacto. Erre e você ou espera dias 
 | Família | Exemplo de SKU | GPUs | Memória | Interconexão | Melhor para | Custo/hr | O que quebra se errar |
 |---------|----------------|------|---------|--------------|-------------|----------|-----------------------|
 | NC T4 v3 | Standard_NC4as_T4_v3 | 1× T4 | 16 GiB | Ethernet | Inferência custo-eficiente, treinamento leve, dev/test | $0,53 | Modelo >16 GiB: OOM. Treinamento multi-nó: sem InfiniBand |
-| ND A100 v4 | Standard_ND96asr_v4 | 8× A100 40 GB | 320 GiB | InfiniBand 200 Gb/s | Treinamento distribuído, fine-tuning grande | $27,20 | Só inferência: paga interconexão não usada. Modelo pequeno: overkill |
-| ND H100 v5 | Standard_ND96isr_H100_v5 | 8× H100 80 GB | 640 GiB | InfiniBand 400 Gb/s | Treinamento flagship, LLMs | $98,32 | Qualquer coisa menor: 3-4× mais caro que A100 para pouco ganho |
+| ND A100 v4 | Standard_ND96asr_v4 | 8× A100 40 GB | 320 GiB | InfiniBand HDR 200 Gb/s por GPU (8 links por VM) | Treinamento distribuído, fine-tuning grande | $27,20 | Só inferência: paga interconexão não usada. Modelo pequeno: overkill |
+| ND H100 v5 | Standard_ND96isr_H100_v5 | 8× H100 80 GB | 640 GiB | InfiniBand NDR [400 Gb/s por GPU (3,2 Tb/s por VM)](https://learn.microsoft.com/azure/virtual-machines/sizes/gpu-accelerated/ndh100v5-series) | Treinamento flagship, LLMs | $98,32 | Qualquer coisa menor: 3-4× mais caro que A100 para pouco ganho |
 | D/E/F | Standard_D16s_v5 | Nenhuma | — | Accelerated Networking | Pré-processamento, pipelines, inferência CPU | $0,77 | Treinamento ou inferência grande: lento demais |
 
 Preços aproximados pay-as-you-go East US. Sempre confira a Calculadora de Preços.
@@ -38,6 +38,8 @@ Preços aproximados pay-as-you-go East US. Sempre confira a Calculadora de Preç
 Para inferência, comece com NC T4 se o modelo cabe em 16 GiB. Para fine-tuning <10B, um nó ND A100 frequentemente basta. Para 70B+ do zero, precisa de múltiplos H100 com InfiniBand. Não queime cota ND em notebooks.
 
 A série ND original (P40) foi descontinuada em setembro de 2023. Templates que a referenciam falham. Verifique a documentação atual antes de provisionar.
+
+Nem toda VM ND tem 8 GPUs. A [ND GB200 v6](https://learn.microsoft.com/azure/virtual-machines/sizes/gpu-accelerated/nd-gb200-v6-series) e a [ND GB300 v6](https://learn.microsoft.com/azure/virtual-machines/sizes/gpu-accelerated/nd-gb300-v6-series) têm 4 GPUs por VM, instaladas em racks NVL72 de 18 VMs (72 GPUs). A GB300 dobra o InfiniBand por GPU para 800 Gb/s. Nenhuma das duas suporta Live Migration, Memory Preserving Updates ou Service Healing; planeje o tratamento de falhas com isso em mente. (Microsoft Learn, verificado em 30/11/2026.)
 
 ---
 
@@ -51,7 +53,7 @@ A rede frequentemente é o gargalo, não a GPU. InfiniBand nos SKUs ND permite R
 
 Deployar treinamento multi-nó em zonas de disponibilidade diferentes adiciona latência que pode cortar throughput 30-50%. Use proximity placement group.
 
-Quando o treinamento está lento, rode `ib_write_bw` entre nós antes de culpar o modelo. Se estiver longe de 200 ou 400 Gb/s, a rede é o problema.
+Quando o treinamento está lento, rode `ib_write_bw` entre nós antes de culpar o modelo. Se um link estiver longe de 200 Gb/s (HDR) ou 400 Gb/s (NDR), a rede é o problema.
 
 ---
 

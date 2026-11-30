@@ -65,7 +65,7 @@ Aqui vai a boa notícia: infraestrutura de IA não é um planeta estrangeiro. É
 |-----------|---------------------------|-------------------|----------------------|
 | **Compute** | CPUs, VMs de propósito geral | GPUs (NVIDIA T4, A100, H100), nós multi-GPU | Famílias de SKU de GPU, compatibilidade CUDA, vGPU vs. passthrough |
 | **Storage** | SSD/HDD, SAN/NAS, managed disks | Data Lakes, Blob com tiers de alto throughput, NVMe local para scratch | Padrões de I/O para treinamento (leituras sequenciais), armazenamento de checkpoints |
-| **Rede** | Ethernet 1–25 GbE, load balancers | InfiniBand (até 400 Gb/s), RDMA, comunicação GPU-to-GPU | Topologias de treinamento multi-nó, configuração NCCL |
+| **Rede** | Ethernet 1–25 GbE, load balancers | InfiniBand (400–800 Gb/s por GPU nos tamanhos ND atuais), RDMA, comunicação GPU-to-GPU | Topologias de treinamento multi-nó, configuração NCCL |
 | **Deploy** | VMs, App Services, containers | Inference endpoints, model-as-a-service, containers com GPU | Endpoints gerenciados vs. self-hosted, comportamento de cold start |
 | **Observabilidade** | CPU %, memória, disk I/O, latência de requisição | Utilização de GPU, uso de VRAM, tokens/segundo, time-to-first-token | Novas categorias de métricas, coleta de telemetria específica de GPU |
 | **Modelo de Custo** | $/hora por VM, reservas de instância | $/hora por GPU (10-30× o custo de CPU), PTUs para serviços gerenciados de IA | Governança de custos específica para GPU, agendamento, auto-shutdown |

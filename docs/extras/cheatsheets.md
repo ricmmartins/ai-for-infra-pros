@@ -443,7 +443,7 @@ data:
 | Garantia de latência | Nenhuma (melhor esforço) | Com SLA | Nenhuma |
 | Throttling | Limites de TPM/RPM | Capacidade provisionada | Limites mais altos |
 | Melhor para | Dev/teste, uso intermitente | Produção, uso constante | Roteamento global |
-| Compromisso mínimo | Nenhum | 1 mês | Nenhum |
+| Compromisso mínimo | Nenhum | Nenhum (por hora); reserva de 1 mês ou 1 ano | Nenhum |
 | Escala | Automática (com limites) | Provisionada fixa | Automática |
 
 ### Estimador de Dimensionamento de PTU

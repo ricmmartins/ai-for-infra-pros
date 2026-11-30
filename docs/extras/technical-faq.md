@@ -427,7 +427,7 @@ AzureDiagnostics
 
 | Tipo de Armazenamento | Throughput | Latência | Ideal Para | Custo |
 |----------------------|-----------|----------|------------|-------|
-| **Azure Blob (Hot)** | 60 Gbps (por conta) | ~10-20 ms | Armazenamento de artefatos de modelo, arquivo de dados de treinamento | 💲 |
+| **Azure Blob (Hot)** | [200 Gbps de leitura / 60 Gbps de escrita](https://learn.microsoft.com/azure/storage/common/scalability-targets-standard-account) (por conta, regiões principais) | ~10-20 ms | Armazenamento de artefatos de modelo, arquivo de dados de treinamento | 💲 |
 | **Azure Blob (Premium)** | IOPS mais alto | ~2-5 ms | Datasets de treinamento ativos | 💲💲 |
 | **Azure NetApp Files** | 4.500 MiB/s (Ultra) | ~1 ms | Checkpoints de treinamento multi-node, dados compartilhados | 💲💲💲 |
 | **NVMe (SSD local)** | 7+ GB/s | ~0,1 ms | Cache de carregamento de modelo, espaço temporário | Incluso na VM |

@@ -24,7 +24,7 @@ O CTO deu a eles três semanas para sair do zero em infraestrutura GPU até um t
 
 | Componente | Serviço / SKU | Configuração |
 |-----------|--------------|---------------|
-| Compute | `Standard_ND96asr_v4` (8× A100 80 GB) | 8 nodes, InfiniBand habilitado, Proximity Placement Group |
+| Compute | [`Standard_ND96amsr_A100_v4`](https://learn.microsoft.com/azure/virtual-machines/sizes/gpu-accelerated/ndma100v4-series) (8× A100 80 GB) | 8 nodes, InfiniBand habilitado, Proximity Placement Group |
 | Rede | Accelerated Networking + InfiniBand | Variável de ambiente NCCL `NCCL_IB_HCA=mlx5` configurada |
 | Armazenamento | Azure NetApp Files (tier Ultra) | Volume de 100 TiB, throughput de 4.500 MiB/s para I/O de checkpoint |
 | IaC | Módulos Bicep | Templates parametrizados para contagem de nodes, SKU e região |
@@ -34,7 +34,7 @@ O CTO deu a eles três semanas para sair do zero em infraestrutura GPU até um t
 ### O que o time de infraestrutura fez
 
 1. **Validação de cota** — Enviaram solicitações de cota para 768 vCPUs A100 em `southcentralus` com duas semanas de antecedência. A primeira solicitação foi negada; eles dividiram entre `southcentralus` (512) e `eastus2` (256) e receberam aprovação em 4 dias úteis.
-2. **Topologia de rede** — Implantaram todos os nodes em um único Proximity Placement Group dentro de uma zona de disponibilidade. Configuraram InfiniBand SR-IOV com os adaptadores Mellanox ConnectX-6 integrados do `ND96asr_v4`. Validaram a largura de banda inter-node em 200 Gbps usando `ib_write_bw`.
+2. **Topologia de rede** — Implantaram todos os nodes em um único Proximity Placement Group dentro de uma zona de disponibilidade. Configuraram InfiniBand SR-IOV com os adaptadores Mellanox ConnectX-6 integrados do `ND96amsr_A100_v4`. Validaram a largura de banda inter-node em 200 Gbps usando `ib_write_bw`.
 3. **Design de armazenamento** — Escolheram Azure NetApp Files em vez de Blob Storage após benchmark de escrita de checkpoints. Um único checkpoint de 25 GB em 64 GPUs foi concluído em 11 segundos no ANF versus 4+ minutos no Premium Blob.
 4. **Automação com IaC** — Construíram módulos Bicep com um parâmetro `nodeCount` para que o cluster pudesse escalar de 2 a 16 nodes sem alterações no código. O pipeline de CI/CD no Azure DevOps executava `az deployment group what-if` em cada PR.
 5. **Planejamento de memória GPU** — Calcularam os requisitos de memória usando a fórmula do Cap4: `Parâmetros do modelo (13B) × 4 bytes (FP32) = 52 GB base`. Com treinamento de precisão mista (BF16) e sharding de optimizer ZeRO Stage 3, o uso real por GPU caiu para 38 GB — dentro do envelope de 80 GB da A100.

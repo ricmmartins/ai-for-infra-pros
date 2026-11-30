@@ -68,14 +68,17 @@ Quando você cria um deployment no Azure OpenAI, está tomando uma decisão arqu
 
 | Característica | Standard | Global Standard | Provisioned (PTU) |
 |---|---|---|---|
-| **Modelo de cobrança** | Pago por token | Pago por token | Custo mensal fixo por PTU |
+| **Modelo de cobrança** | Pago por token | Pago por token | Por hora por PTU, ou reserva do Azure (1 mês ou 1 ano) |
 | **Throughput** | Limitado por cota (TPM/RPM) | Limitado por cota, defaults mais altos | Capacidade reservada garantida |
 | **Latência** | Variável (infra compartilhada) | Variável (roteado pela Microsoft) | Previsível, baixa variância |
-| **Residência de dados** | Região única | Microsoft seleciona a região | Região única |
-| **Throttling** | 429 quando cota excedida | 429 quando cota excedida | Sem throttling dentro da capacidade PTU |
+| **Dado em repouso** | Fica na geografia do Azure designada | Fica na geografia do Azure designada | Fica na geografia do Azure designada |
+| **Processamento da inference** | Dentro da geografia do Azure (pode usar mais de uma região dela) | Qualquer região do Azure | Global, Data Zone ou regional, conforme o tipo provisionado |
+| **Throttling** | 429 quando cota excedida | 429 quando cota excedida | Sem throttling dentro da capacidade PTU; 429 quando ela se esgota (spillover opcional para Standard) |
 | **Garantia de capacidade** | ❌ Melhor esforço | ❌ Melhor esforço | ✅ Reservada e garantida |
-| **Compromisso mínimo** | Nenhum | Nenhum | Tipicamente mensal |
+| **Compromisso mínimo** | Nenhum | Nenhum | Nenhum com cobrança por hora; reservas de 1 mês ou 1 ano |
 | **Ideal para** | Dev/test, cargas variáveis | Apps globais, limites padrão mais altos | Produção, apps com SLA |
+
+Dois tipos ficam fora da tabela: Batch (assíncrono, meta de 24 horas, 50% mais barato que o Global Standard) e Developer (só para avaliar modelos com fine-tuning, sem SLA nem garantia de residência). Fontes: [tipos de deployment](https://learn.microsoft.com/azure/ai-foundry/foundry-models/concepts/deployment-types) e [provisioned throughput](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/provisioned-throughput) na Microsoft Learn, verificadas em 30/11/2026.
 
 ### Deployments Standard
 
@@ -87,11 +90,11 @@ Standard é a escolha certa quando as cargas de trabalho são imprevisíveis ou 
 
 Global Standard usa o mesmo preço pago por token, mas roteia requisições pela infraestrutura global da Microsoft. Você não escolhe qual região processa uma requisição específica — a Microsoft gerencia o roteamento para disponibilidade ideal. Isso tipicamente resulta em cotas padrão mais altas e melhor disponibilidade durante pressão de capacidade regional.
 
-A contrapartida é a residência de dados. Se seus requisitos de conformidade exigem que os dados permaneçam em uma região específica, Global Standard não é uma opção. Para a maioria das aplicações internas sem restrições regulatórias, é uma excelente escolha padrão.
+A contrapartida é onde a inference roda. O dado em repouso fica na geografia do Azure designada, mas prompts e respostas podem ser processados em qualquer região do Azure. Se seus requisitos de conformidade cobrem onde o processamento acontece, Global Standard não é uma opção: use Data Zone ou Standard. Para a maioria das aplicações internas sem restrições regulatórias, é uma excelente escolha padrão.
 
 ### Deployments Data Zone
 
-Deployments Data Zone oferecem um meio-termo para residência de dados. O tráfego permanece dentro de um limite geográfico definido (por exemplo, EUA ou Europa), mas pode ser roteado entre regiões dentro desse limite. Isso proporciona alguns dos benefícios de disponibilidade do Global Standard enquanto mantém os dados dentro de uma geografia amigável à conformidade.
+Deployments Data Zone oferecem um meio-termo para residência de dados. O tráfego permanece dentro de um limite geográfico definido (a data zone dos EUA, da UE ou da APAC, definida pela Microsoft), mas pode ser roteado entre regiões dentro desse limite. Isso proporciona alguns dos benefícios de disponibilidade do Global Standard enquanto mantém os dados dentro de uma geografia amigável à conformidade.
 
 ### Provisioned Throughput Units (PTU)
 
@@ -125,7 +128,7 @@ TPM é o teto de throughput total. Ele limita o número agregado de tokens — e
 
 ### RPM — Requests Per Minute
 
-RPM limita o número de chamadas individuais à API por minuto, independentemente de quantos tokens cada requisição contém. O Azure OpenAI deriva o RPM da sua alocação de TPM e, para modelos de chat mais antigos, a proporção documentada costuma ser de **6 RPM para cada 1.000 TPM** (`RPM = TPM × 6 / 1000`). Essa proporção varia por classe de modelo, então não assuma uma conversão fixa de TPM↔RPM em todo lugar.
+RPM limita o número de chamadas individuais à API por minuto, independentemente de quantos tokens cada requisição contém. O Azure OpenAI deriva o RPM da sua alocação de TPM mas a proporção é definida por modelo e versão, e os valores atuais variam muito: modelos de chat mais antigos usavam **6 RPM para cada 1.000 TPM**, enquanto algumas versões recentes do `gpt-chat-latest` em Global Standard usam 10 e outras usam 1 RPM para cada 1.000 TPM. Consulte a proporção do seu modelo na [página de cotas e limites](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits) (verificada em 30/11/2026), em vez de assumir uma conversão fixa.
 
 ### Por Que Você Atinge Um Antes do Outro
 

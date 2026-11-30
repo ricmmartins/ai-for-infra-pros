@@ -116,8 +116,8 @@ No momento da inferência, os dados fluem na direção oposta — requisições 
 
 | Tipo de Armazenamento | Melhor Para | Throughput | Latência | Custo | Recurso Principal |
 |---|---|---|---|---|---|
-| **Blob Storage** | Datasets não estruturados, artefatos de modelo, checkpoints | Até 60 Gbps por conta | Moderada (ms) | Baixo (Hot: ~$0,018/GB/mês) | Escala massiva, armazenamento em camadas |
-| **Data Lake Gen2** | Pipelines orientados a analytics, datasets estruturados | Até 60 Gbps por conta | Moderada (ms) | Baixo | Namespace hierárquico, ACLs granulares |
+| **Blob Storage** | Datasets não estruturados, artefatos de modelo, checkpoints | [200 Gbps de leitura / 60 Gbps de escrita por conta](https://learn.microsoft.com/azure/storage/common/scalability-targets-standard-account) por padrão nas regiões principais (50 / 25 Gbps nas demais) | Moderada (ms) | Baixo (Hot: ~$0,018/GB/mês) | Escala massiva, armazenamento em camadas |
+| **Data Lake Gen2** | Pipelines orientados a analytics, datasets estruturados | [200 Gbps de leitura / 60 Gbps de escrita por conta](https://learn.microsoft.com/azure/storage/common/scalability-targets-standard-account) por padrão nas regiões principais (50 / 25 Gbps nas demais) | Moderada (ms) | Baixo | Namespace hierárquico, ACLs granulares |
 | **NVMe Local** | Espaço scratch para treinamento, cache do data loader | 3-7 GB/s por disco | Ultra-baixa (μs) | Incluso na VM | Efêmero — dados perdidos ao desalocar |
 | **Azure Files (NFS)** | Datasets compartilhados entre múltiplos nós | Até 10 Gbps (premium) | Baixa-moderada (ms) | Moderado | Compatível com POSIX, montagem multi-nó |
 | **Azure Files (SMB)** | Compatibilidade legada, workloads Windows | Até 4 Gbps (premium) | Moderada (ms) | Moderado | Nativo do Windows, integração com AD |
