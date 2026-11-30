@@ -68,14 +68,17 @@ When you create an Azure OpenAI deployment, you're making an architectural decis
 
 | Characteristic | Standard | Global Standard | Provisioned (PTU) |
 |---|---|---|---|
-| **Billing model** | Pay per token | Pay per token | Fixed monthly cost per PTU |
+| **Billing model** | Pay per token | Pay per token | Hourly per PTU, or an Azure reservation (1 month or 1 year) |
 | **Throughput** | Quota-limited (TPM/RPM) | Quota-limited, higher defaults | Guaranteed reserved capacity |
 | **Latency** | Variable (shared infra) | Variable (Microsoft-routed) | Predictable, low variance |
-| **Data residency** | Single region | Microsoft selects region | Single region |
-| **Throttling** | 429 when quota exceeded | 429 when quota exceeded | No throttling within PTU capacity |
+| **Data at rest** | Stays in the designated Azure geography | Stays in the designated Azure geography | Stays in the designated Azure geography |
+| **Inference processing** | Within the Azure geography (may use more than one region in it) | Any Azure region | Global, Data Zone or Regional, depending on the provisioned type |
+| **Throttling** | 429 when quota exceeded | 429 when quota exceeded | No throttling within PTU capacity; 429 once it is exhausted (optional spillover to Standard) |
 | **Capacity guarantee** | ❌ Best-effort | ❌ Best-effort | ✅ Reserved and guaranteed |
-| **Minimum commitment** | None | None | Typically monthly |
+| **Minimum commitment** | None | None | None with hourly billing; reservations are 1 month or 1 year |
 | **Best for** | Dev/test, variable workloads | Global apps, higher default limits | Production, SLA-bound apps |
+
+Two more types are not in the table: Batch (asynchronous, 24-hour target, 50% less than Global Standard) and Developer (evaluation of fine-tuned models only, no SLA or data-residency guarantee). Sources: [deployment types](https://learn.microsoft.com/azure/ai-foundry/foundry-models/concepts/deployment-types) and [provisioned throughput](https://learn.microsoft.com/azure/ai-foundry/openai/concepts/provisioned-throughput) on Microsoft Learn, checked November 30, 2026.
 
 ### Standard Deployments
 
@@ -87,11 +90,11 @@ Standard is the right choice when workloads are unpredictable or bursty. You pay
 
 Global Standard uses the same pay-per-token pricing but routes requests across Microsoft's global infrastructure. You don't choose which region handles a specific request — Microsoft manages routing for optimal availability. This typically results in higher default quotas and better availability during regional capacity pressure.
 
-The trade-off is data residency. If your compliance requirements mandate that data stays in a specific region, Global Standard isn't an option. For most internal-facing applications without regulatory constraints, it's a strong default choice.
+The trade-off is where inference runs. Data stored at rest stays in the designated Azure geography, but prompts and responses can be processed in any Azure region. If your compliance requirements cover where processing happens, Global Standard isn't an option: use Data Zone or Standard. For most internal-facing applications without regulatory constraints, it's a strong default choice.
 
 ### Data Zone Deployments
 
-Data Zone deployments offer a middle ground for data residency. Traffic stays within a defined geographic boundary (for example, the US or Europe) but can be routed between regions within that boundary. This gives you some of the availability benefits of Global Standard while keeping data within a compliance-friendly geography.
+Data Zone deployments offer a middle ground for data residency. Traffic stays within a defined geographic boundary (the Microsoft-defined US, EU or APAC data zone) but can be routed between regions within that boundary. This gives you some of the availability benefits of Global Standard while keeping data within a compliance-friendly geography.
 
 ### Provisioned Throughput Units (PTU)
 
@@ -125,7 +128,7 @@ TPM is the total throughput ceiling. It caps the aggregate number of tokens — 
 
 ### RPM — Requests Per Minute
 
-RPM caps the number of individual API calls per minute, regardless of how many tokens each request contains. Azure OpenAI derives RPM from your TPM allocation, and for older chat models the documented ratio is typically **6 RPM per 1,000 TPM** (`RPM = TPM × 6 / 1000`). That ratio varies by model class, so don't assume one fixed TPM↔RPM conversion everywhere.
+RPM caps the number of individual API calls per minute, regardless of how many tokens each request contains. Azure OpenAI derives RPM from your TPM allocation, but the ratio is set per model and version, and current values differ widely: older chat models used **6 RPM per 1,000 TPM**, while some recent `gpt-chat-latest` versions on Global Standard use 10 and others use 1 RPM per 1,000 TPM. Read the ratio for your exact model in the [quotas and limits page](https://learn.microsoft.com/azure/ai-foundry/openai/quotas-limits) (checked November 30, 2026) instead of assuming a fixed conversion.
 
 ### Why You Hit One Before the Other
 

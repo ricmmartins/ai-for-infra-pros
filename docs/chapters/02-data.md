@@ -116,8 +116,8 @@ This is where your infrastructure expertise becomes critical. Choosing the right
 
 | Storage Type | Best For | Throughput | Latency | Cost | Key Feature |
 |---|---|---|---|---|---|
-| **Blob Storage** | Unstructured datasets, model artifacts, checkpoints | Up to 60 Gbps per account | Moderate (ms) | Low (Hot: ~$0.018/GB/mo) | Massive scale, tiered storage |
-| **Data Lake Gen2** | Analytics-heavy pipelines, structured datasets | Up to 60 Gbps per account | Moderate (ms) | Low | Hierarchical namespace, fine-grained ACLs |
+| **Blob Storage** | Unstructured datasets, model artifacts, checkpoints | [200 Gbps read / 60 Gbps write per account](https://learn.microsoft.com/azure/storage/common/scalability-targets-standard-account) by default in major regions (50 / 25 Gbps elsewhere) | Moderate (ms) | Low (Hot: ~$0.018/GB/mo) | Massive scale, tiered storage |
+| **Data Lake Gen2** | Analytics-heavy pipelines, structured datasets | [200 Gbps read / 60 Gbps write per account](https://learn.microsoft.com/azure/storage/common/scalability-targets-standard-account) by default in major regions (50 / 25 Gbps elsewhere) | Moderate (ms) | Low | Hierarchical namespace, fine-grained ACLs |
 | **Local NVMe** | Training scratch space, data loader cache | 3-7 GB/s per disk | Ultra-low (μs) | Included with VM | Ephemeral — data lost on deallocation |
 | **Azure Files (NFS)** | Shared datasets across multiple nodes | Up to 10 Gbps (premium) | Low-moderate (ms) | Moderate | POSIX-compliant, multi-node mount |
 | **Azure Files (SMB)** | Legacy compatibility, Windows workloads | Up to 4 Gbps (premium) | Moderate (ms) | Moderate | Windows-native, AD integration |

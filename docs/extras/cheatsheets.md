@@ -443,7 +443,7 @@ data:
 | Latency guarantee | None (best effort) | SLA-backed | None |
 | Throttling | TPM/RPM limits | Provisioned capacity | Higher limits |
 | Best for | Dev/test, bursty | Production, steady | Global routing |
-| Min commitment | None | 1 month | None |
+| Min commitment | None | None (hourly); 1-month or 1-year reservation | None |
 | Scale | Auto (with limits) | Fixed provisioned | Auto |
 
 ### PTU Sizing Estimator

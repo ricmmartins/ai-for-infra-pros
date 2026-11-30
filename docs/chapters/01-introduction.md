@@ -65,7 +65,7 @@ Here's the good news: AI infrastructure isn't a foreign planet. It's more like a
 |-----------|---------------------------|-------------------|----------------------|
 | **Compute** | CPUs, general-purpose VMs | GPUs (NVIDIA T4, A100, H100), multi-GPU nodes | GPU SKU families, CUDA compatibility, vGPU vs. passthrough |
 | **Storage** | SSD/HDD, SAN/NAS, managed disks | Data Lakes, Blob with high-throughput tiers, local NVMe for scratch | I/O patterns for training (sequential reads), checkpoint storage |
-| **Networking** | 1–25 GbE Ethernet, load balancers | InfiniBand (up to 400 Gb/s), RDMA, GPU-to-GPU communication | Multi-node training topologies, NCCL configuration |
+| **Networking** | 1–25 GbE Ethernet, load balancers | InfiniBand (400–800 Gb/s per GPU on current ND sizes), RDMA, GPU-to-GPU communication | Multi-node training topologies, NCCL configuration |
 | **Deployment** | VMs, App Services, containers | Inference endpoints, model-as-a-service, GPU-enabled containers | Managed endpoints vs. self-hosted, cold start behavior |
 | **Observability** | CPU %, memory, disk I/O, request latency | GPU utilization, VRAM usage, tokens/second, time-to-first-token | New metric categories, GPU-specific telemetry collection |
 | **Cost Model** | $/hour per VM, reserved instances | $/hour per GPU (10-30× CPU cost), PTUs for managed AI services | GPU-specific cost governance, scheduling, auto-shutdown |

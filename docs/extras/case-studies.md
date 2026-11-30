@@ -24,7 +24,7 @@ The CTO gave them three weeks to go from zero GPU infrastructure to a production
 
 | Component | Service / SKU | Configuration |
 |-----------|--------------|---------------|
-| Compute | `Standard_ND96asr_v4` (8× A100 80 GB) | 8 nodes, InfiniBand enabled, Proximity Placement Group |
+| Compute | [`Standard_ND96amsr_A100_v4`](https://learn.microsoft.com/azure/virtual-machines/sizes/gpu-accelerated/ndma100v4-series) (8× A100 80 GB) | 8 nodes, InfiniBand enabled, Proximity Placement Group |
 | Networking | Accelerated Networking + InfiniBand | NCCL `NCCL_IB_HCA=mlx5` environment variable set |
 | Storage | Azure NetApp Files (Ultra tier) | 100 TiB volume, 4,500 MiB/s throughput for checkpoint I/O |
 | IaC | Bicep modules | Parameterized templates for node count, SKU, and region |
@@ -34,7 +34,7 @@ The CTO gave them three weeks to go from zero GPU infrastructure to a production
 ### What the Infra Team Did
 
 1. **Quota validation** — Submitted quota requests for 768 A100 vCPUs in `southcentralus` two weeks early. First request was denied; they split across `southcentralus` (512) and `eastus2` (256) and got approved in 4 business days.
-2. **Network topology** — Deployed all nodes in a single Proximity Placement Group within one availability zone. Configured InfiniBand SR-IOV with the `ND96asr_v4`'s built-in Mellanox ConnectX-6 adapters. Validated inter-node bandwidth at 200 Gbps using `ib_write_bw`.
+2. **Network topology** — Deployed all nodes in a single Proximity Placement Group within one availability zone. Configured InfiniBand SR-IOV with the `ND96amsr_A100_v4`'s built-in Mellanox ConnectX-6 adapters. Validated inter-node bandwidth at 200 Gbps using `ib_write_bw`.
 3. **Storage design** — Chose Azure NetApp Files over Blob Storage after benchmarking checkpoint writes. A single 25 GB checkpoint across 64 GPUs completed in 11 seconds on ANF versus 4+ minutes on Premium Blob.
 4. **IaC automation** — Built Bicep modules with a `nodeCount` parameter so the cluster could scale from 2 to 16 nodes without code changes. CI/CD pipeline in Azure DevOps ran `az deployment group what-if` on every PR.
 5. **GPU memory planning** — Calculated memory requirements using the formula from Ch4: `Model params (13B) × 4 bytes (FP32) = 52 GB base`. With mixed-precision training (BF16) and ZeRO Stage 3 optimizer sharding, actual per-GPU usage dropped to 38 GB — within the 80 GB A100 envelope.

@@ -427,7 +427,7 @@ AzureDiagnostics
 
 | Storage Type | Throughput | Latency | Best For | Cost |
 |-------------|-----------|---------|----------|------|
-| **Azure Blob (Hot)** | 60 Gbps (per account) | ~10-20 ms | Model artifact storage, training data archive | 💲 |
+| **Azure Blob (Hot)** | [200 Gbps read / 60 Gbps write](https://learn.microsoft.com/azure/storage/common/scalability-targets-standard-account) (per account, major regions) | ~10-20 ms | Model artifact storage, training data archive | 💲 |
 | **Azure Blob (Premium)** | Higher IOPS | ~2-5 ms | Active training datasets | 💲💲 |
 | **Azure NetApp Files** | 4,500 MiB/s (Ultra) | ~1 ms | Multi-node training checkpoints, shared data | 💲💲💲 |
 | **NVMe (local SSD)** | 7+ GB/s | ~0.1 ms | Model loading cache, scratch space | Included in VM |
