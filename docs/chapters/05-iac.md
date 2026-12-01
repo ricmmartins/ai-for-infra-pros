@@ -6,11 +6,11 @@
 
 ## The $4,000 Typo
 
-It started as a win. You manually provisioned a GPU cluster in East US 2 for an ML experiment — an AKS cluster with a Standard_NC6s_v3 node pool, accelerated networking, the right NVIDIA drivers, proper taints. It took most of a day, but it worked. The training job ran, the team was happy, and you moved on.
+It started as a win. You manually provisioned a GPU cluster in East US 2 for an ML experiment — an AKS cluster with a Standard_NC24ads_A100_v4 node pool, accelerated networking, the right NVIDIA drivers, proper taints. It took most of a day, but it worked. The training job ran, the team was happy, and you moved on.
 
 Three weeks later, the same team needs the identical setup in West US 3. No problem, you think. You open the Azure portal and start clicking. You reference a Slack thread for the VM SKU, a wiki page for the network config, and your own memory for everything else. Two days later, it's "done."
 
-Except it isn't. Someone fat-fingered the VM SKU. Instead of `Standard_NC6s_v3` (a GPU-equipped VM at around $3.80/hr), the node pool is running `Standard_D16s_v5` — a general-purpose CPU VM with no GPU at all. The training job launches, finds no CUDA device, falls back to CPU, and grinds along at a fraction of the expected speed. Nobody notices for three days because the job doesn't fail — it just runs slowly. By the time someone checks, the cluster has burned through $4,000 in compute on a VM that can't do the one thing it was provisioned for.
+Except it isn't. Someone fat-fingered the VM SKU. Instead of `Standard_NC24ads_A100_v4` (a GPU-equipped VM at around $3.67/hr), the node pool is running `Standard_D16s_v5` — a general-purpose CPU VM with no GPU at all. The training job launches, finds no CUDA device, falls back to CPU, and grinds along at a fraction of the expected speed. Nobody notices for three days because the job doesn't fail — it just runs slowly. By the time someone checks, the cluster has burned through $4,000 in compute on a VM that can't do the one thing it was provisioned for.
 
 That was the last time I provisioned AI infrastructure by hand. The lesson wasn't that people make typos. The lesson was that AI infrastructure is too expensive, too complex, and too important to live in anyone's head. It needs to live in code.
 
@@ -122,11 +122,11 @@ variable "location" {
 variable "gpu_vm_size" {
   description = "VM SKU for GPU node pool"
   type        = string
-  default     = "Standard_NC6s_v3"
+  default     = "Standard_NC4as_T4_v3"
 
   validation {
     condition     = can(regex("^Standard_N", var.gpu_vm_size))
-    error_message = "GPU VM size must be an N-series SKU (e.g., Standard_NC6s_v3, Standard_NC24ads_A100_v4)."
+    error_message = "GPU VM size must be an N-series SKU (e.g., Standard_NC4as_T4_v3, Standard_NC24ads_A100_v4)."
   }
 }
 
@@ -221,7 +221,7 @@ resource "azurerm_kubernetes_cluster_node_pool" "gpu" {
 
 For Linux AKS clusters, this uses Azure CNI powered by Cilium — the direction Microsoft now recommends over older iptables-based policy engines — and the `azurerm` `~> 4.0` provider supports the matching Terraform settings.
 
-⚠️ **Production Gotcha**: The `sku=gpu:NoSchedule` taint is critical. Without it, Kubernetes will happily schedule your monitoring DaemonSets, log collectors, and other non-GPU workloads onto your $3.80/hr GPU nodes. The taint ensures only pods with a matching toleration land on GPU hardware. Every GPU pod in your cluster must include `tolerations: [{key: "sku", operator: "Equal", value: "gpu", effect: "NoSchedule"}]` in its spec.
+⚠️ **Production Gotcha**: The `sku=gpu:NoSchedule` taint is critical. Without it, Kubernetes will happily schedule your monitoring DaemonSets, log collectors, and other non-GPU workloads onto your $3.67/hr GPU nodes. The taint ensures only pods with a matching toleration land on GPU hardware. Every GPU pod in your cluster must include `tolerations: [{key: "sku", operator: "Equal", value: "gpu", effect: "NoSchedule"}]` in its spec.
 
 ### Outputs
 
@@ -296,15 +296,15 @@ param vmName string = 'vm-gpu-ai'
 param location string = resourceGroup().location
 
 @allowed([
-  'Standard_NC6s_v3'
-  'Standard_NC12s_v3'
-  'Standard_NC24s_v3'
+  'Standard_NC4as_T4_v3'
+  'Standard_NC8as_T4_v3'
+  'Standard_NC16as_T4_v3'
   'Standard_NC24ads_A100_v4'
   'Standard_NC48ads_A100_v4'
   'Standard_NC96ads_A100_v4'
 ])
 @description('GPU VM size — must be an N-series SKU')
-param vmSize string = 'Standard_NC6s_v3'
+param vmSize string = 'Standard_NC4as_T4_v3'
 
 @description('Administrator username')
 param adminUsername string = 'azureuser'
@@ -461,7 +461,7 @@ param clusterName string = 'aks-ai'
 param location string = resourceGroup().location
 
 @description('GPU VM size for the AI node pool')
-param gpuVmSize string = 'Standard_NC6s_v3'
+param gpuVmSize string = 'Standard_NC4as_T4_v3'
 
 @description('Maximum GPU nodes for autoscaling')
 param gpuMaxCount int = 5
@@ -859,7 +859,7 @@ module aksGpu 'br:myregistry.azurecr.io/bicep/modules/aks-gpu:v1.2.0' = {
   params: {
     location: location
     environment: environment
-    gpuVmSize: 'Standard_NC6s_v3'
+    gpuVmSize: 'Standard_NC4as_T4_v3'
   }
 }
 ```

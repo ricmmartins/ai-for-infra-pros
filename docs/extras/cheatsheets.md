@@ -9,11 +9,12 @@ A condensed, at-a-glance reference covering every chapter of the book. Print thi
 | VM SKU | GPU | VRAM | Ideal For | Inference | Training | ~Cost/hr |
 |--------|-----|------|-----------|-----------|----------|----------|
 | `Standard_NC4as_T4_v3` | 1× T4 | 16 GB | Cost-effective inference | ✅✅ | ❌ | ~$0.53 |
-| `Standard_NC6s_v3` | 1× V100 | 16 GB | General AI workloads | ✅ | ⚠️ | ~$0.90 |
 | `Standard_NC24ads_A100_v4` | 1× A100 | 80 GB | Single-GPU training/inference | ✅✅ | ✅✅ | ~$3.67 |
-| `Standard_NV36ads_A10_v5` | 1× A10 | 24 GB | Visualization + lightweight AI | ✅ | ❌ | ~$1.80 |
-| `Standard_ND96asr_v4` | 8× A100 | 640 GB total | Multi-GPU LLM training | ✅✅✅ | ✅✅✅ | ~$27.20 |
-| `Standard_ND96isr_H100_v5` | 8× H100 | 640 GB total | Frontier model training | ✅✅✅ | ✅✅✅ | ~$40+ |
+| `Standard_NV36ads_A10_v5` | 1× A10 | 24 GB | Visualization + lightweight AI | ✅ | ❌ | ~$3.20 |
+| `Standard_ND96asr_v4` | 8× A100 | 320 GB total | Multi-GPU LLM training | ✅✅✅ | ✅✅✅ | ~$27.20 |
+| `Standard_ND96isr_H100_v5` | 8× H100 | 640 GB total | Frontier model training | ✅✅✅ | ✅✅✅ | ~$98.32 |
+
+Costs: Azure retail prices API, East US, Linux, pay-as-you-go, checked December 1, 2026. Prices vary by region and change over time.
 
 💡 **Pro Tip**: For inference, start with T4 (`NC4as_T4_v3`). Only move to A10 or A100 when you've proven the model doesn't fit in 16 GB VRAM or needs higher throughput.
 

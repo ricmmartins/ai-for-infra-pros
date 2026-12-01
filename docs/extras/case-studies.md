@@ -83,7 +83,7 @@ The platform engineering team had 6 weeks to deliver a repeatable, auditable inf
 ### What the Infra Team Did
 
 1. **Module architecture** — Created four Terraform modules: `network` (VNet, subnets, NSGs, Private DNS zones), `workspace` (Azure ML workspace, linked Key Vault, Storage, ACR), `compute` (training clusters with auto-scale), and `rbac` (role assignments per environment). Each module was versioned independently in a Terraform registry.
-2. **Environment parity** — Used `tfvars` files per environment with identical module references. The only differences were compute SKU sizes (dev: `Standard_DS3_v2`, prod: `Standard_NC6s_v3`) and node counts.
+2. **Environment parity** — Used `tfvars` files per environment with identical module references. The only differences were compute SKU sizes (dev: `Standard_DS3_v2`, prod: `Standard_NC4as_T4_v3`) and node counts.
 3. **Security hardening** — Deployed Azure Policy assignments that denied creation of any Azure ML workspace without Private Link. Added Key Vault access policies using Managed Identity only — no service principal secrets. Enabled diagnostic settings on every resource, forwarding to a central Log Analytics workspace.
 4. **MLOps integration** — The model training pipeline (defined in Azure ML YAML) referenced compute targets by name. Since Terraform created compute targets with deterministic names (`train-cpu-dev`, `train-gpu-prod`), the data science team's pipeline YAML worked across environments without modification.
 5. **Drift detection** — Configured a nightly GitHub Actions workflow that ran `terraform plan` against each environment and opened an issue if drift was detected. In the first month, it caught 3 manual changes made through the portal.

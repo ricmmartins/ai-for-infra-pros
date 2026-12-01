@@ -37,7 +37,7 @@ Before running any of the labs:
 - Ensure GPU quotas are available in your target region  
   - Common SKUs:
     - `Standard_NC4as_T4_v3` (T4 inference)
-    - `Standard_NC6s_v3` (V100)
+    - `Standard_NC24ads_A100_v4` (A100)
   - Check quotas with:
     ```bash
     az vm list-usage --location <your-target-region> --output table

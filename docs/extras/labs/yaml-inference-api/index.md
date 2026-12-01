@@ -118,7 +118,7 @@ This is where the compute decisions live. Key fields:
 - **`code_configuration`** — Points to your scoring script. The entire current directory (`.`) is uploaded as a code snapshot.
 - **`instance_type` / `instance_count`** — Your SKU and replica count, exactly like choosing a VM size and scale set count.
 
-💡 **Pro Tip:** Use `Standard_DS2_v2` (2 vCPU, 7 GB RAM, ~$0.096/hr) for CPU-based models. For GPU inference, switch to `Standard_NC6s_v3` or similar — but check regional quota first with `az vm list-usage -l <region>`.
+💡 **Pro Tip:** Use `Standard_DS2_v2` (2 vCPU, 7 GB RAM, ~$0.096/hr) for CPU-based models. For GPU inference, switch to `Standard_NC4as_T4_v3` or similar — but check regional quota first with `az vm list-usage -l <region>`.
 
 ### `environment.yml` — The golden container image
 
@@ -355,7 +355,7 @@ Managed endpoints bill for compute while the deployment is provisioned — wheth
 |---|---|---|---|---|
 | `Standard_DS2_v2` | 2 | 7 GB | ~$0.10 | Lightweight CPU models (sklearn, XGBoost) |
 | `Standard_DS3_v2` | 4 | 14 GB | ~$0.20 | Mid-size models, higher throughput |
-| `Standard_NC6s_v3` | 6 | 112 GB + 1×V100 | ~$3.06 | GPU inference (PyTorch, TensorFlow) |
+| `Standard_NC4as_T4_v3` | 4 | 28 GiB + 1×T4 | ~$0.53 | GPU inference (PyTorch, TensorFlow) |
 
 💡 **Pro Tip:** For dev/test, scale to `instance_count: 0` when you're not actively testing — or simply delete the deployment and recreate it when needed. The model and environment remain registered, so redeployment takes minutes, not hours. Run `az ml online-deployment update --name blue --endpoint-name infer-demo --instance-count 0` to scale down.
 

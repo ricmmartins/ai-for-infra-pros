@@ -32,7 +32,7 @@ Choosing the family is the highest-impact decision. Get it wrong and you either 
 | NC T4 v3 | Standard_NC64as_T4_v3 | 4× T4 | 64 GiB | Ethernet | Multi-model inference, batch scoring | $4.25 | Training large model: no NVLink, slow |
 | ND A100 v4 | Standard_ND96asr_v4 | 8× A100 40 GB | 320 GiB | InfiniBand HDR 200 Gb/s per GPU (8 links per VM) | Distributed training, large fine-tuning | $27.20 | Inference only: pays for unused interconnect. Small model: overkill |
 | ND H100 v5 | Standard_ND96isr_H100_v5 | 8× H100 80 GB | 640 GiB | InfiniBand NDR [400 Gb/s per GPU (3.2 Tb/s per VM)](https://learn.microsoft.com/azure/virtual-machines/sizes/gpu-accelerated/ndh100v5-series) | Flagship training, LLMs | $98.32 | Anything smaller: 3-4× more expensive than A100 for little gain |
-| NV A10 v5 | Standard_NV36ads_A10_v5 | 1× A10 | 24 GiB | Ethernet | Visualization, lightweight AI, dev/test | $1.80 | Production training: no InfiniBand, limited memory |
+| NV A10 v5 | Standard_NV36ads_A10_v5 | 1× A10 | 24 GiB | Ethernet | Visualization, lightweight AI, dev/test | $3.20 | Production training: no InfiniBand, limited memory |
 | D/E/F series | Standard_D16s_v5 | None | — | Accelerated Networking | Preprocessing, data pipelines, CPU inference | $0.77 | Any real training or large inference: too slow |
 
 Prices are approximate pay-as-you-go for East US. Always check the Azure Pricing Calculator.
