@@ -9,11 +9,12 @@ Uma referência condensada e visual cobrindo todos os capítulos do livro. Impri
 | SKU da VM | GPU | VRAM | Ideal Para | Inferência | Treinamento | ~Custo/hr |
 |-----------|-----|------|------------|------------|-------------|-----------|
 | `Standard_NC4as_T4_v3` | 1× T4 | 16 GB | Inferência com bom custo-benefício | ✅✅ | ❌ | ~$0,53 |
-| `Standard_NC6s_v3` | 1× V100 | 16 GB | Cargas de trabalho de IA em geral | ✅ | ⚠️ | ~$0,90 |
 | `Standard_NC24ads_A100_v4` | 1× A100 | 80 GB | Treinamento/inferência com GPU única | ✅✅ | ✅✅ | ~$3,67 |
-| `Standard_NV36ads_A10_v5` | 1× A10 | 24 GB | Visualização + IA leve | ✅ | ❌ | ~$1,80 |
-| `Standard_ND96asr_v4` | 8× A100 | 640 GB total | Treinamento de LLM com múltiplas GPUs | ✅✅✅ | ✅✅✅ | ~$27,20 |
-| `Standard_ND96isr_H100_v5` | 8× H100 | 640 GB total | Treinamento de modelos de fronteira | ✅✅✅ | ✅✅✅ | ~$40+ |
+| `Standard_NV36ads_A10_v5` | 1× A10 | 24 GB | Visualização + IA leve | ✅ | ❌ | ~$3,20 |
+| `Standard_ND96asr_v4` | 8× A100 | 320 GB total | Treinamento de LLM com múltiplas GPUs | ✅✅✅ | ✅✅✅ | ~$27,20 |
+| `Standard_ND96isr_H100_v5` | 8× H100 | 640 GB total | Treinamento de modelos de fronteira | ✅✅✅ | ✅✅✅ | ~$98,32 |
+
+Custos: API de preços do Azure, East US, Linux, pay-as-you-go, verificados em 01/12/2026. Os preços variam por região e mudam com o tempo.
 
 💡 **Dica Pro**: Para inferência, comece com T4 (`NC4as_T4_v3`). Só migre para A10 ou A100 quando comprovar que o modelo não cabe em 16 GB de VRAM ou precisa de maior throughput.
 

@@ -6,11 +6,11 @@
 
 ## O Erro de Digitação de US$ 4.000
 
-Começou como uma vitória. Você provisionou manualmente um cluster GPU em East US 2 para um experimento de ML — um cluster AKS com um node pool Standard_NC6s_v3, rede acelerada, os drivers NVIDIA corretos, taints configurados. Levou quase um dia inteiro, mas funcionou. O job de treinamento rodou, o time ficou feliz e você seguiu em frente.
+Começou como uma vitória. Você provisionou manualmente um cluster GPU em East US 2 para um experimento de ML — um cluster AKS com um node pool Standard_NC24ads_A100_v4, rede acelerada, os drivers NVIDIA corretos, taints configurados. Levou quase um dia inteiro, mas funcionou. O job de treinamento rodou, o time ficou feliz e você seguiu em frente.
 
 Três semanas depois, o mesmo time precisa de uma configuração idêntica em West US 3. Sem problema, você pensa. Abre o portal do Azure e começa a clicar. Consulta uma thread no Slack para o SKU da VM, uma página na wiki para a configuração de rede, e a própria memória para o resto. Dois dias depois, está "pronto."
 
-Só que não está. Alguém digitou o SKU da VM errado. Em vez de `Standard_NC6s_v3` (uma VM com GPU a cerca de US$ 3,80/h), o node pool está rodando `Standard_D16s_v5` — uma VM de propósito geral com CPU, sem GPU alguma. O job de treinamento inicia, não encontra nenhum dispositivo CUDA, faz fallback para CPU e avança a uma fração da velocidade esperada. Ninguém percebe por três dias porque o job não falha — ele apenas roda devagar. Quando alguém finalmente verifica, o cluster já consumiu US$ 4.000 em computação numa VM que não consegue fazer a única coisa para a qual foi provisionada.
+Só que não está. Alguém digitou o SKU da VM errado. Em vez de `Standard_NC24ads_A100_v4` (uma VM com GPU a cerca de US$ 3,67/h), o node pool está rodando `Standard_D16s_v5` — uma VM de propósito geral com CPU, sem GPU alguma. O job de treinamento inicia, não encontra nenhum dispositivo CUDA, faz fallback para CPU e avança a uma fração da velocidade esperada. Ninguém percebe por três dias porque o job não falha — ele apenas roda devagar. Quando alguém finalmente verifica, o cluster já consumiu US$ 4.000 em computação numa VM que não consegue fazer a única coisa para a qual foi provisionada.
 
 Essa foi a última vez que provisionei infraestrutura de IA manualmente. A lição não era que pessoas cometem erros de digitação. A lição era que a infraestrutura de IA é cara demais, complexa demais e importante demais para viver na cabeça de alguém. Ela precisa viver em código.
 
@@ -122,11 +122,11 @@ variable "location" {
 variable "gpu_vm_size" {
   description = "VM SKU for GPU node pool"
   type        = string
-  default     = "Standard_NC6s_v3"
+  default     = "Standard_NC4as_T4_v3"
 
   validation {
     condition     = can(regex("^Standard_N", var.gpu_vm_size))
-    error_message = "GPU VM size must be an N-series SKU (e.g., Standard_NC6s_v3, Standard_NC24ads_A100_v4)."
+    error_message = "GPU VM size must be an N-series SKU (e.g., Standard_NC4as_T4_v3, Standard_NC24ads_A100_v4)."
   }
 }
 
@@ -221,7 +221,7 @@ resource "azurerm_kubernetes_cluster_node_pool" "gpu" {
 
 Para clusters AKS Linux, isso usa o Azure CNI com Cilium — direção que a Microsoft agora recomenda no lugar de engines de política mais antigas baseadas em `iptables` — e o provider `azurerm` `~> 4.0` dá suporte às configurações Terraform correspondentes.
 
-⚠️ **Atenção em Produção**: O taint `sku=gpu:NoSchedule` é crítico. Sem ele, o Kubernetes vai alocar tranquilamente seus DaemonSets de monitoramento, coletores de logs e outros workloads não-GPU nos seus nós GPU de US$ 3,80/h. O taint garante que apenas pods com uma toleration correspondente caiam no hardware GPU. Todo pod GPU no seu cluster deve incluir `tolerations: [{key: "sku", operator: "Equal", value: "gpu", effect: "NoSchedule"}]` na sua spec.
+⚠️ **Atenção em Produção**: O taint `sku=gpu:NoSchedule` é crítico. Sem ele, o Kubernetes vai alocar tranquilamente seus DaemonSets de monitoramento, coletores de logs e outros workloads não-GPU nos seus nós GPU de US$ 3,67/h. O taint garante que apenas pods com uma toleration correspondente caiam no hardware GPU. Todo pod GPU no seu cluster deve incluir `tolerations: [{key: "sku", operator: "Equal", value: "gpu", effect: "NoSchedule"}]` na sua spec.
 
 ### Outputs
 
@@ -296,15 +296,15 @@ param vmName string = 'vm-gpu-ai'
 param location string = resourceGroup().location
 
 @allowed([
-  'Standard_NC6s_v3'
-  'Standard_NC12s_v3'
-  'Standard_NC24s_v3'
+  'Standard_NC4as_T4_v3'
+  'Standard_NC8as_T4_v3'
+  'Standard_NC16as_T4_v3'
   'Standard_NC24ads_A100_v4'
   'Standard_NC48ads_A100_v4'
   'Standard_NC96ads_A100_v4'
 ])
 @description('GPU VM size — must be an N-series SKU')
-param vmSize string = 'Standard_NC6s_v3'
+param vmSize string = 'Standard_NC4as_T4_v3'
 
 @description('Administrator username')
 param adminUsername string = 'azureuser'
@@ -461,7 +461,7 @@ param clusterName string = 'aks-ai'
 param location string = resourceGroup().location
 
 @description('GPU VM size for the AI node pool')
-param gpuVmSize string = 'Standard_NC6s_v3'
+param gpuVmSize string = 'Standard_NC4as_T4_v3'
 
 @description('Maximum GPU nodes for autoscaling')
 param gpuMaxCount int = 5
@@ -859,7 +859,7 @@ module aksGpu 'br:myregistry.azurecr.io/bicep/modules/aks-gpu:v1.2.0' = {
   params: {
     location: location
     environment: environment
-    gpuVmSize: 'Standard_NC6s_v3'
+    gpuVmSize: 'Standard_NC4as_T4_v3'
   }
 }
 ```

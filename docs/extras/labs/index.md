@@ -37,7 +37,7 @@ Antes de executar qualquer laboratório:
 - Garantir que as cotas de GPU estejam disponíveis na região desejada  
   - SKUs comuns:
     - `Standard_NC4as_T4_v3` (T4 inferência)
-    - `Standard_NC6s_v3` (V100)
+    - `Standard_NC24ads_A100_v4` (A100)
   - Verifique as cotas com:
     ```bash
     az vm list-usage --location <your-target-region> --output table
