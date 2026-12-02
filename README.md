@@ -8,8 +8,6 @@ Disponível em Inglês: [Read in English](https://github.com/ricmmartins/ai-for-
 
 Você não precisa ser cientista de dados para trabalhar com IA. Precisa entender como ela funciona, escala, quebra e custa dinheiro.
 
-**Leia online em [www.ai4infra.com](https://www.ai4infra.com)**
-
 Projeto irmão: [AI for Architects](https://github.com/ricmmartins/ai-infrastructure-for-architects) (decisões de system design para arquitetos).
 
 ![AI para Profissionais de Infraestrutura](/docs/images/ai4infrapros.png "AI para Profissionais de Infraestrutura")
