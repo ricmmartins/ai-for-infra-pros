@@ -8,8 +8,6 @@ Disponível em Português (Brasil): [Leia em Português](https://github.com/ricm
 
 You don't need to be a data scientist to work with AI. You need to understand how it runs, scales, breaks, and costs money.
 
-**Read online at [www.ai4infra.com](https://www.ai4infra.com)**
-
 Projeto irmão: [AI for Architects](https://github.com/ricmmartins/ai-infrastructure-for-architects) (decisões de system design para arquitetos).
 
 ![AI for Infra Pros](/docs/images/ai4infrapros.png "AI for Infra Pros")
